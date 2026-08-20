@@ -1,28 +1,28 @@
 Dell Landing Page
 
-Адаптивный лендинг Dell, разработанный на Next.js, React и TypeScript.
+A responsive Dell landing page built with Next.js, React, and TypeScript.
 
 🔗 Demo
 
 https://testovoe123.netlify.app/
 
-📋 О проекте
+📋 About the Project
 
-Одностраничный лендинг с информацией о продуктах Dell и переходами на официальный сайт бренда.
+A single-page landing page featuring Dell products and links to the official Dell website.
 
-Реализовано:
+Features
 
-* адаптивная вёрстка для desktop и mobile
-* компонентная архитектура на React
-* CTA-кнопки и внешние ссылки
-* интеграция Google Analytics
-* интеграция Google Tag Manager
-* интеграция Яндекс.Метрики
-* Вебвизор
-* отслеживание взаимодействий с основными CTA-кнопками
-* production-деплой на Netlify
+* Responsive layout for desktop and mobile
+* Component-based architecture with React
+* CTA buttons and external links
+* Google Analytics integration
+* Google Tag Manager integration
+* Yandex.Metrica integration
+* Yandex Webvisor
+* CTA interaction tracking
+* Production deployment on Netlify
 
-🛠 Технологии
+🛠 Technologies
 
 * Next.js 16 (App Router)
 * React
@@ -30,28 +30,36 @@ https://testovoe123.netlify.app/
 * SCSS Modules
 * Google Analytics
 * Google Tag Manager
-* Яндекс.Метрика
+* Yandex.Metrica
 * Netlify
 
-🚀 Запуск
+🚀 Getting Started
+
+Install dependencies:
 
 npm install
+
+Run the development server:
+
 npm run dev
 
-Для production-сборки:
+For a production build:
 
 npm run build
 npm start
 
-⚙️ Переменные окружения
+⚙️ Environment Variables
 
-Создайте .env.local:
+Create a .env.local file:
 
 NEXT_PUBLIC_BASE_URL=
+
 NEXT_PUBLIC_GA_ID=
+
 NEXT_PUBLIC_GTM_ID=
+
 NEXT_PUBLIC_YANDEX_METRIKA_ID=
 
-📄 Примечание
+📄 Note
 
-Проект выполнен в рамках тестового задания на позицию Frontend-разработчика.
+This project was developed as part of a Frontend Developer technical assessment.
