@@ -1,44 +1,57 @@
-# Тестовое задание Frontend — Новостной сайт 500на700
+Dell Landing Page
 
-Данный проект выполнен в рамках тестового задания на позицию Frontend-разработчика.
+Адаптивный лендинг Dell, разработанный на Next.js, React и TypeScript.
 
----
+🔗 Demo
 
-## 🔗 Демо
+https://testovoe123.netlify.app/
 
-https://testovoe-dg.netlify.app/
+📋 О проекте
 
----
+Одностраничный лендинг с информацией о продуктах Dell и переходами на официальный сайт бренда.
 
-## 📋 Описание проекта
+Реализовано:
 
-Реализован блок новостей и детальные страницы новостей на основе предоставленного макета.
+* адаптивная вёрстка для desktop и mobile
+* компонентная архитектура на React
+* CTA-кнопки и внешние ссылки
+* интеграция Google Analytics
+* интеграция Google Tag Manager
+* интеграция Яндекс.Метрики
+* Вебвизор
+* отслеживание взаимодействий с основными CTA-кнопками
+* production-деплой на Netlify
 
-Функциональность:
+🛠 Технологии
 
-- отображение списка новостей
-- переход на детальную страницу новости
-- асинхронная загрузка данных
-- имитация работы API
-- адаптивная верстка
-- форма с валидацией и маской
+* Next.js 16 (App Router)
+* React
+* TypeScript
+* SCSS Modules
+* Google Analytics
+* Google Tag Manager
+* Яндекс.Метрика
+* Netlify
 
-Данные новостей хранятся в локальном JSON-файле и загружаются асинхронно с использованием `fetch`, `useEffect` и искусственной задержки через `setTimeout`, что имитирует работу backend API.
+🚀 Запуск
 
----
-
-## 🛠 Используемые технологии
-
-- Next.js (App Router)
-- React
-- TypeScript
-- SCSS Modules
-- Fetch API
-- Netlify (deployment)
-
-**Запуск**
-```bash
-cd test-project
 npm install
 npm run dev
-```
+
+Для production-сборки:
+
+npm run build
+npm start
+
+⚙️ Переменные окружения
+
+Создайте .env.local:
+
+NEXT_PUBLIC_BASE_URL=
+NEXT_PUBLIC_GA_ID=
+NEXT_PUBLIC_GTM_ID=
+NEXT_PUBLIC_YANDEX_METRIKA_ID=
+
+📄 Примечание
+
+Проект выполнен в рамках тестового задания на позицию Frontend-разработчика.
