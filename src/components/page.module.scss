@@ -1,60 +1,595 @@
 @use "../styles/utils/variables" as *;
-@use "../styles/utils/mixins" as *;
 
 .page {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  color: #111827;
+  background: #f6f8fb;
 }
 
+.hero {
+  padding: 56px 24px 44px;
+  background:
+    linear-gradient(110deg, rgba(0, 118, 206, 0.11), rgba(125, 175, 205, 0.04) 42%, rgba(17, 24, 39, 0.07)),
+    #f6f8fb;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 520px);
+  gap: 48px;
+  align-items: center;
+}
+
+.heroContent {
+  max-width: 720px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #0076ce;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
 
 .title {
-  font-size: $h1;
-  font-weight: 600;
-  @include font-adjust();
-  line-height: 1.05;
-  margin: 50px 0 35px;
-}
-
-.grid {
-  list-style: none;
-  padding: 0;
+  max-width: 760px;
   margin: 0;
+  color: #0b1220;
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.lead {
+  max-width: 680px;
+  margin: 24px 0 0;
+  color: #42526a;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.primaryButton {
+  color: #fff;
+  background: #0076ce;
+  box-shadow: 0 14px 30px rgba(0, 118, 206, 0.24);
+}
+
+.secondaryButton {
+  color: #0076ce;
+  background: #fff;
+  border: 1px solid rgba(0, 118, 206, 0.28);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-2px);
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 118, 206, 0.16);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(32, 156, 238, 0.28), transparent 28%),
+    linear-gradient(145deg, #f8fbff 0%, #dbe7f3 48%, #aebccd 100%);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.22);
+}
+
+.monitorMock {
+  position: absolute;
+  top: 62px;
+  right: 52px;
+  width: 62%;
+  max-width: 330px;
+}
+
+.monitorScreen {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border: 8px solid #111827;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(0, 118, 206, 0.95), rgba(61, 91, 129, 0.8)),
+    #0f172a;
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.26);
+}
+
+.monitorScreen span {
+  position: absolute;
+  display: block;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.monitorScreen span:nth-child(1) {
+  top: 34px;
+  left: 28px;
+  width: 46%;
+  height: 12px;
+}
+
+.monitorScreen span:nth-child(2) {
+  top: 68px;
+  left: 28px;
+  width: 68%;
+  height: 42px;
+  opacity: 0.34;
+}
+
+.monitorScreen span:nth-child(3) {
+  right: 28px;
+  bottom: 26px;
+  width: 34%;
+  height: 34px;
+  opacity: 0.44;
+}
+
+.monitorStand {
+  width: 92px;
+  height: 86px;
+  margin: 0 auto;
+  background:
+    linear-gradient(#111827, #111827) center top / 18px 62px no-repeat,
+    linear-gradient(#1f2937, #111827) center bottom / 92px 18px no-repeat;
+}
+
+.laptopMock {
+  position: absolute;
+  bottom: 96px;
+  left: 42px;
+  width: 58%;
+  max-width: 300px;
+}
+
+.laptopScreen {
+  height: 150px;
+  border: 7px solid #172033;
+  border-bottom: 12px solid #172033;
+  border-radius: 8px 8px 4px 4px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0 36%, transparent 36%),
+    linear-gradient(135deg, #dbeafe, #78b7e5 54%, #334155);
+  box-shadow: 0 20px 36px rgba(15, 23, 42, 0.22);
+}
+
+.laptopBase {
+  height: 18px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(90deg, #64748b, #e5e7eb 45%, #64748b);
+}
+
+.towerMock {
+  position: absolute;
+  right: 50px;
+  bottom: 104px;
+  width: 86px;
+  height: 136px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #111827, #344256);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.28);
+}
+
+.towerMock span {
+  position: absolute;
+  left: 18px;
+  display: block;
+  border-radius: 999px;
+  background: #8bd3ff;
+}
+
+.towerMock span:first-child {
+  top: 20px;
+  width: 14px;
+  height: 14px;
+}
+
+.towerMock span:last-child {
+  bottom: 22px;
+  width: 48px;
+  height: 5px;
+}
+
+.devicePanel {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  padding: 18px;
+  color: #fff;
+  background: rgba(9, 18, 31, 0.8);
+}
+
+.devicePanel span {
+  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.devicePanel strong {
+  max-width: 270px;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.infoSection,
+.products,
+.ctaBand {
+  padding: 72px 24px;
+}
+
+.sectionHeader {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+
+.sectionHeader h2,
+.ctaInner h2 {
+  margin: 0;
+  color: #0b1220;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.reasonGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-@media (max-width: 1400px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-gap: 20px;
-  }
-
-  .page {
-    padding: 40px 32px;
-  }
+.reason {
+  min-height: 150px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 8px;
+  padding: 22px;
+  background: #fff;
 }
 
-@media (max-width: 520px) {
-  .grid {
-    grid-template-columns: 1fr;
-    grid-gap: 60px;
-    padding: 0;
+.reason span {
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-bottom: 28px;
+  border-radius: 3px;
+  background: #0076ce;
+}
+
+.reason p {
+  margin: 0;
+  color: #263244;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.products {
+  background: #fff;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.productCard {
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.productVisual {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f3fb, #c8d8e6);
+}
+
+.productVisual span {
+  position: absolute;
+  display: block;
+}
+
+.laptop span:nth-child(1) {
+  left: 18%;
+  top: 54px;
+  width: 64%;
+  height: 92px;
+  border: 7px solid #111827;
+  border-bottom-width: 12px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #dbeafe, #0076ce);
+}
+
+.laptop span:nth-child(2) {
+  left: 12%;
+  top: 154px;
+  width: 76%;
+  height: 14px;
+  border-radius: 0 0 18px 18px;
+  background: #94a3b8;
+}
+
+.laptop span:nth-child(3) {
+  right: 24%;
+  top: 78px;
+  width: 34%;
+  height: 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.monitor span:nth-child(1) {
+  left: 20%;
+  top: 38px;
+  width: 60%;
+  height: 112px;
+  border: 8px solid #172033;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0f172a, #0076ce);
+}
+
+.monitor span:nth-child(2) {
+  left: 47%;
+  top: 150px;
+  width: 20px;
+  height: 44px;
+  background: #172033;
+}
+
+.monitor span:nth-child(3) {
+  left: 35%;
+  top: 188px;
+  width: 30%;
+  height: 13px;
+  border-radius: 8px;
+  background: #334155;
+}
+
+.business span:nth-child(1) {
+  left: 18%;
+  top: 48px;
+  width: 28%;
+  height: 128px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #111827, #334155);
+}
+
+.business span:nth-child(2) {
+  right: 18%;
+  top: 66px;
+  width: 32%;
+  height: 92px;
+  border: 7px solid #172033;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #dbeafe, #0076ce);
+}
+
+.business span:nth-child(3) {
+  left: 24%;
+  top: 76px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #8bd3ff;
+}
+
+.productCard div {
+  padding: 24px;
+}
+
+.productCard h3 {
+  margin: 0 0 12px;
+  color: #0b1220;
+  font-size: 22px;
+  line-height: 1.18;
+}
+
+.productCard p {
+  margin: 0 0 22px;
+  color: #4b5c72;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.productCard a {
+  color: #0076ce;
+  font-weight: 800;
+}
+
+.ctaBand {
+  color: #fff;
+  background: #111827;
+}
+
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.ctaInner div {
+  max-width: 780px;
+}
+
+.ctaInner h2 {
+  color: #fff;
+}
+
+.ctaInner p:last-child {
+  margin: 18px 0 0;
+  color: #cbd5e1;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .heroGrid,
+  .productGrid,
+  .reasonGrid {
+    grid-template-columns: 1fr 1fr;
   }
-  .page {
-    padding: 20px 16px;
-    margin-left: 0;
-  }
+
   .title {
-    margin-top: 30px;
-    margin-bottom: 40px;
+    font-size: 48px;
   }
-  .footer {
-    margin-top: 60px;
-    padding-top: 80px;
-    padding-bottom: 80px;
-    flex-grow: 1;
+
+  .heroGrid {
+    gap: 28px;
+  }
+
+  .heroVisual {
+    min-height: 360px;
+  }
+
+  .monitorMock {
+    right: 28px;
+    width: 58%;
+  }
+
+  .laptopMock {
+    left: 28px;
+    width: 54%;
+  }
+
+  .towerMock {
+    right: 32px;
+    width: 76px;
+    height: 124px;
+  }
+
+  .ctaInner {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
+@media (max-width: 680px) {
+  .hero,
+  .infoSection,
+  .products,
+  .ctaBand {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .heroGrid,
+  .productGrid,
+  .reasonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 38px;
+    line-height: 1.06;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .heroVisual {
+    min-height: 320px;
+  }
+
+  .monitorMock {
+    top: 32px;
+    right: 20px;
+    width: 68%;
+  }
+
+  .monitorScreen {
+    height: 136px;
+  }
+
+  .monitorStand {
+    height: 58px;
+  }
+
+  .laptopMock {
+    bottom: 92px;
+    left: 20px;
+    width: 58%;
+  }
+
+  .laptopScreen {
+    height: 104px;
+  }
+
+  .towerMock {
+    right: 22px;
+    bottom: 96px;
+    width: 58px;
+    height: 96px;
+  }
+
+  .devicePanel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .devicePanel strong {
+    max-width: none;
+    text-align: left;
+  }
+
+  .sectionHeader h2,
+  .ctaInner h2 {
+    font-size: 30px;
+  }
+
+}

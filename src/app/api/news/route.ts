@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import news from "@/data/news.json";
 
 function delay(ms: number) {

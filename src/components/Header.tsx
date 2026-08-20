@@ -1,31 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { ContactModal } from "@/components/ContactModal";
 import styles from "./Header.module.scss";
 
+const dellUrl = "https://www.dell.com/";
+
 export function Header() {
-    const [isOpen, setIsOpen] = useState(false);
-
     return (
-        <>
-            <header className={styles.header}>
-                <div className="container">
-                    <div className={styles.inner}>
+        <header className={styles.header}>
+            <div className="container">
+                <div className={styles.inner}>
+                    <Link className={styles.logo} href="/" aria-label="Dell">
+                        <span className={styles.logoMark}>DELL</span>
+                        <span className={styles.logoText}>Dell</span>
+                    </Link>
 
-                        <Link className={styles.logo} href="/" aria-label="На главную">
-                            <img src="/images/Logo.svg" alt="logo" className={styles.logoImg} />
-                        </Link>
+                    <nav className={styles.nav} aria-label="Разделы лендинга">
+                        <a href="#solutions">Решения</a>
+                        <a href="#devices">Устройства</a>
+                    </nav>
 
-                        <button className={styles.cta} type="button" onClick={() => setIsOpen(true)}>
-                            <span>Связаться с нами</span>
-                        </button>
-                    </div>
+                    <a
+                        className={styles.cta}
+                        href={dellUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-analytics-event="cta_click"
+                        data-analytics-label="header_official_site"
+                    >
+                        Официальный сайт
+                    </a>
                 </div>
-            </header>
-
-            <ContactModal open={isOpen} onClose={() => setIsOpen(false)} />
-        </>
+            </div>
+        </header>
     );
 }

@@ -17,17 +17,20 @@ type NewsItem = {
     contentTitle: string;
 };
 
+type PageParams = Promise<{ slug: string }> | { slug: string };
+
+function isPromiseParams(params: PageParams): params is Promise<{ slug: string }> {
+    return typeof (params as Promise<{ slug: string }>).then === "function";
+}
+
 export async function generateStaticParams() {
     return (news as NewsItem[]).map((n) => ({ slug: n.slug }));
 }
 
 export default async function NewsDetailPage(props: {
-    params: Promise<{ slug: string }> | { slug: string };
+    params: PageParams;
 }) {
-    const { slug } =
-        "then" in (props.params as any)
-            ? await (props.params as Promise<{ slug: string }>)
-            : (props.params as { slug: string });
+    const { slug } = isPromiseParams(props.params) ? await props.params : props.params;
 
     const item = (news as NewsItem[]).find((n) => n.slug === slug) ?? null;
 
@@ -40,10 +43,12 @@ export default async function NewsDetailPage(props: {
                 <div className={styles.layout}>
                     {item.image ? (
                         <div className={styles.left}>
-                            <img
+                            <Image
                                 className={styles.heroImg}
                                 src={item.image}
                                 alt=""
+                                width={440}
+                                height={300}
                             />
                         </div>
                     ) : null}
